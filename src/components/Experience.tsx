@@ -1,3 +1,4 @@
+
 import SectionReveal from "./SectionReveal";
 
 type Experience = {
@@ -10,17 +11,28 @@ type Experience = {
 
 const experiences: Experience[] = [
     {
+        company: "CNH",
+        role: "Real Time Software Engineer",
+        period: "Oct 2026 – Present",
+        location: "Gurugram, Haryana",
+        achievements: [
+            "Working on real-time software development in an automotive engineering environment.",
+            "Applying embedded C, firmware development, and microcontroller fundamentals to embedded software engineering.",
+            "Building expertise in software debugging, hardware-software integration, and reliable real-time systems."
+        ]
+    },
+    {
         company: "CNH Industrial R&D",
         role: "Hardware / Embedded Firmware Intern",
-        period: "Oct 2025 – Present",
+        period: "Oct 2025 – Oct 2026",
         location: "Bangalore, Karnataka",
         achievements: [
-            "Developed an automotive IoT telematics system using PIC32CX SG61 bare-metal firmware, custom hardware, and the Quectel EC200U cellular module.",
-            "Designed and implemented MCU peripheral drivers for GPIO, timers, UART, SPI, I²C, ADC, PWM, and CAN, including hardware bring-up and debugging on real hardware.",
-            "Integrated GNSS, cellular communication, GPS telemetry, and CAN/J1939 vehicle data acquisition for connected-vehicle applications.",
-            "Implemented MQTT and HTTPS communication with Azure IoT Hub and worked with TLS/mTLS, certificates, SAS authentication, and secure device-to-cloud communication.",
-            "Performed EC200U board bring-up and debugged UART communication, AT-command sequencing, network registration, GNSS, SIM, and modem initialization issues.",
-            "Developed and validated firmware through hardware testing, logic-analyzer/oscilloscope debugging, and systematic investigation of peripheral and communication failures."
+            "Developed bare-metal embedded C firmware for an automotive telematics system, integrating microcontroller peripherals and external hardware.",
+            "Implemented and debugged peripheral drivers for GPIO, timers, UART, SPI, I2C, ADC, PWM, and CAN.",
+            "Integrated cellular connectivity and GNSS capabilities for connected-vehicle applications.",
+            "Worked on MQTT and HTTPS device-to-cloud communication and secure connectivity concepts.",
+            "Performed hardware bring-up, firmware validation, and systematic debugging of peripheral and communication issues.",
+            "Created technical documentation to support firmware integration, testing, and maintainability."
         ]
     },
     {
@@ -41,8 +53,8 @@ const experiences: Experience[] = [
         location: "Vellore, Tamil Nadu",
         achievements: [
             "Worked with senior engineers on digital system architecture and embedded application development using Embedded C.",
-            "Developed a wearable obstacle-detection device for visually impaired users using embedded sensors and real-time processing.",
-            "Documented implementation, testing, and troubleshooting procedures for cross-functional engineering use."
+            "Developed a wearable obstacle-detection prototype for visually impaired users using embedded sensors and real-time processing.",
+            "Documented implementation, testing, and troubleshooting procedures."
         ]
     },
     {
@@ -52,8 +64,8 @@ const experiences: Experience[] = [
         location: "Vellore, Tamil Nadu",
         achievements: [
             "Developed a real-time thrust measurement and telemetry system for RC aircraft using Arduino, load cells, and HX711 ADC instrumentation.",
-            "Designed and integrated custom load-cell measurement hardware and performed sensor calibration for accurate thrust measurement.",
-            "Collected and processed experimental datasets using Python, including CSV data processing, visualization, and performance analysis."
+            "Integrated load-cell measurement hardware and calibrated sensors for thrust measurement.",
+            "Collected and processed experimental datasets using Python for CSV analysis, visualization, and performance evaluation."
         ]
     }
 ];
@@ -69,7 +81,7 @@ export default function Experience() {
 
                     <div className="space-y-12">
                         {experiences.map((exp, index) => (
-                            <div key={index}>
+                            <div key={`${exp.company}-${exp.role}`}>
                                 <h3 className="text-lg font-medium text-white">
                                     {exp.role} · {exp.company}
                                 </h3>
