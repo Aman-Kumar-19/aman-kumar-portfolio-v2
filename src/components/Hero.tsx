@@ -1,7 +1,6 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
 
 const ThreeWrapper = dynamic(() => import('./ThreeWrapper'), {
@@ -10,14 +9,6 @@ const ThreeWrapper = dynamic(() => import('./ThreeWrapper'), {
 })
 
 export default function Hero() {
-    const [mounted, setMounted] = useState(false)
-
-    useEffect(() => {
-        setMounted(true)
-    }, [])
-
-    if (!mounted) return <div className="h-screen bg-[#050505]" />
-
     return (
         <section className="min-h-screen w-full bg-[#050505] pt-24 md:pt-32 pb-12 px-4 md:px-6">
             <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 md:gap-6">
@@ -33,7 +24,7 @@ export default function Hero() {
                             Aman <span className="text-neutral-600 font-light italic">Kumar</span>
                         </h1>
                         <p className="mt-6 md:mt-8 text-lg md:text-xl lg:text-2xl text-neutral-400 max-w-xl leading-relaxed">
-                            Engineering <span className="text-white font-semibold">embedded & IoT systems</span>. Open to full-time opportunities in embedded and real-time system development.
+                            Real Time Software Engineer at CNH, working on <span className="text-white font-semibold">embedded & IoT systems</span>.
                         </p>
                     </div>
 
@@ -62,14 +53,14 @@ export default function Hero() {
                 {/* 3. LOCATION BOX */}
                 <div className="col-span-1 lg:col-span-4 bg-neutral-900/40 border border-neutral-800 rounded-[2.5rem] p-8">
                     <p className="text-neutral-500 text-xs font-mono uppercase mb-2">Based In</p>
-                    <h3 className="text-2xl text-white font-bold">Bengaluru, KA</h3>
+                    <h3 className="text-2xl text-white font-bold">Gurugram, HR</h3>
                 </div>
 
                 {/* 4. AVAILABILITY BOX */}
                 <div className="col-span-1 md:col-span-2 lg:col-span-8 bg-neutral-900/40 border border-neutral-800 rounded-[2.5rem] p-8 flex items-center justify-between">
                     <div>
-                        <p className="text-neutral-500 text-xs font-mono uppercase mb-2">Availability</p>
-                        <h3 className="text-lg md:text-xl text-white font-semibold">Open to Job Opportunities – Embedded & IoT Systems</h3>
+                        <p className="text-neutral-500 text-xs font-mono uppercase mb-2">Role</p>
+                        <h3 className="text-lg md:text-xl text-white font-semibold">Currently at CNH</h3>
                     </div>
                     <div className="h-10 w-10 rounded-full bg-blue-500/20 flex items-center justify-center border border-blue-500/30">
                         <div className="h-2 w-2 rounded-full bg-blue-500 animate-ping" />

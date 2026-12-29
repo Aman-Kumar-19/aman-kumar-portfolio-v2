@@ -38,7 +38,7 @@ export default function Navbar() {
                         </a>
                     ))}
                     <a href="mailto:amankr20001@gmail.com" className="bg-purple-600 px-6 py-2 rounded-full text-sm font-bold hover:bg-purple-500 transition-all shadow-lg shadow-purple-500/20">
-                        Hire Me
+                        Get in touch
                     </a>
                 </div>
 
@@ -68,7 +68,7 @@ export default function Navbar() {
                                 </a>
                             ))}
                             <a href="mailto:amankr20001@gmail.com" className="text-center bg-purple-600 py-4 rounded-2xl font-bold">
-                                Hire Me
+                                Get in touch
                             </a>
                         </div>
                     </motion.div>
