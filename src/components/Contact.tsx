@@ -18,11 +18,11 @@ export default function Contact() {
 
                     {/* Description */}
                     <p className="text-slate-400 text-lg mb-14 leading-relaxed">
-                        I’m interested in roles and projects involving{" "}
+                        I’m always glad to talk about{" "}
                         <span className="text-slate-200">embedded systems</span>,{" "}
                         <span className="text-slate-200">IoT</span>, and{" "}
                         <span className="text-slate-200">production-grade engineering</span>.
-                        If my work aligns with what you’re building, I’d love to connect.
+                        If you’re building something in this space, I’d love to connect.
                     </p>
 
                     {/* CTA Buttons */}
