@@ -1,71 +1,37 @@
-'use client'
-
-import { motion } from 'framer-motion'
-import dynamic from 'next/dynamic'
-
-const ThreeWrapper = dynamic(() => import('./ThreeWrapper'), {
-    ssr: false,
-    loading: () => <div className="w-full h-full bg-blue-500/5 animate-pulse rounded-[2.5rem]" />
-})
+const SIGNALS = [
+    ['0x0CF00400', 'Engine speed 2000 rpm'],
+    ['0x18FEEE00', 'Coolant 85 °C'],
+    ['0x18FEF100', 'Speed 32 km/h'],
+]
 
 export default function Hero() {
     return (
-        <section className="min-h-screen w-full bg-[#050505] pt-24 md:pt-32 pb-12 px-4 md:px-6">
-            <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 md:gap-6">
-
-                {/* 1. MAIN IDENTITY - Expands to full width on mobile/tablet */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="col-span-1 md:col-span-2 lg:col-span-8 bg-neutral-900/40 border border-neutral-800 rounded-[2.5rem] p-8 md:p-12 flex flex-col justify-between backdrop-blur-md"
-                >
-                    <div>
-                        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white tracking-tighter leading-[0.9]">
-                            Aman <span className="text-neutral-600 font-light italic">Kumar</span>
-                        </h1>
-                        <p className="mt-6 md:mt-8 text-lg md:text-xl lg:text-2xl text-neutral-400 max-w-xl leading-relaxed">
-                            Real Time Software Engineer at CNH, working on <span className="text-white font-semibold">embedded & IoT systems</span>.
-                        </p>
-                    </div>
-
-                    <div className="mt-10 flex flex-col sm:flex-row gap-4">
-                        <a href="#projects" className="w-full sm:w-auto text-center px-10 py-4 bg-white text-black rounded-2xl font-bold hover:bg-blue-600 hover:text-white transition-all">
-                            View Projects
-                        </a>
-                        <div className="flex items-center justify-center gap-4 px-6 py-4 bg-neutral-800/50 rounded-2xl border border-neutral-700/50">
-                            <span className="text-xs font-mono text-neutral-400 uppercase">Embedded C // RTOS // IoT // Python</span>
+        <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-16 pt-32 lg:grid-cols-[1.2fr_1fr] lg:pt-40">
+            <div>
+                <p className="font-semibold text-accent">Real Time Software Engineer · CNH</p>
+                <h1 className="my-4 font-display text-5xl font-bold leading-[1.05] text-white md:text-7xl">
+                    I write firmware that talks to machines.
+                </h1>
+                <p className="text-lg leading-relaxed">
+                    I’m Aman Kumar. I work on embedded C, CAN and connected vehicle systems from Gurugram.
+                </p>
+            </div>
+            <div className="rounded-2xl bg-panel p-7 text-sm">
+                <p className="mb-2">Signal trace · simulated</p>
+                <svg viewBox="0 0 440 120" className="w-full text-accent" role="img" aria-label="Square wave of a CAN frame">
+                    <path
+                        d="M0 90 H30 V30 H60 V90 H75 V30 H120 V90 H165 V30 H180 V90 H210 V30 H270 V90 H285 V30 H315 V90 H375 V30 H405 V90 H440"
+                        fill="none" stroke="currentColor" strokeWidth="3"
+                    />
+                </svg>
+                <dl className="border-t border-line pt-2">
+                    {SIGNALS.map(([id, value]) => (
+                        <div key={id} className="flex justify-between gap-4 py-2">
+                            <dt>ID {id}</dt>
+                            <dd className="text-right text-white">{value}</dd>
                         </div>
-                    </div>
-                </motion.div>
-
-                {/* 2. 3D VISUALIZATION - HIDDEN ON MOBILE, VISIBLE ON DESKTOP */}
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    // 'hidden' hides it by default. 'lg:block' shows it on screens 1024px and wider.
-                    className="hidden lg:block lg:col-span-4 bg-blue-500/5 border border-neutral-800 rounded-[2.5rem] relative overflow-hidden"
-                >
-                    <div className="absolute inset-0 z-0">
-                        <ThreeWrapper />
-                    </div>
-                </motion.div>
-
-                {/* 3. LOCATION BOX */}
-                <div className="col-span-1 lg:col-span-4 bg-neutral-900/40 border border-neutral-800 rounded-[2.5rem] p-8">
-                    <p className="text-neutral-500 text-xs font-mono uppercase mb-2">Based In</p>
-                    <h3 className="text-2xl text-white font-bold">Gurugram, HR</h3>
-                </div>
-
-                {/* 4. AVAILABILITY BOX */}
-                <div className="col-span-1 md:col-span-2 lg:col-span-8 bg-neutral-900/40 border border-neutral-800 rounded-[2.5rem] p-8 flex items-center justify-between">
-                    <div>
-                        <p className="text-neutral-500 text-xs font-mono uppercase mb-2">Role</p>
-                        <h3 className="text-lg md:text-xl text-white font-semibold">Currently at CNH</h3>
-                    </div>
-                    <div className="h-10 w-10 rounded-full bg-blue-500/20 flex items-center justify-center border border-blue-500/30">
-                        <div className="h-2 w-2 rounded-full bg-blue-500 animate-ping" />
-                    </div>
-                </div>
+                    ))}
+                </dl>
             </div>
         </section>
     )
