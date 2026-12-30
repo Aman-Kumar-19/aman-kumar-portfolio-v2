@@ -1,5 +1,5 @@
 
-import SectionReveal from "./SectionReveal";
+import Section from "./Section";
 
 type Experience = {
     company: string;
@@ -72,34 +72,21 @@ const experiences: Experience[] = [
 
 export default function Experience() {
     return (
-        <section id="experience" className="py-40 px-6">
-            <SectionReveal>
-                <div className="max-w-4xl mx-auto">
-                    <h2 className="text-4xl font-medium mb-12 text-white">
-                        Experience
-                    </h2>
-
-                    <div className="space-y-12">
-                        {experiences.map((exp, index) => (
-                            <div key={`${exp.company}-${exp.role}`}>
-                                <h3 className="text-lg font-medium text-white">
-                                    {exp.role} · {exp.company}
-                                </h3>
-
-                                <p className="text-neutral-500 text-sm mb-1">
-                                    {exp.period} · {exp.location}
-                                </p>
-
-                                <ul className="mt-4 space-y-2 text-neutral-400 list-disc list-inside">
-                                    {exp.achievements.map((item, idx) => (
-                                        <li key={idx}>{item}</li>
-                                    ))}
-                                </ul>
-                            </div>
-                        ))}
+        <Section id="experience" title="Experience">
+            {experiences.map((exp) => (
+                <article key={`${exp.company}-${exp.role}`} className="grid gap-4 border-t border-line py-7 md:grid-cols-[1fr_2fr]">
+                    <div>
+                        <h3 className="text-lg font-semibold text-white">{exp.role}</h3>
+                        <p className="mt-1 text-sm text-accent">{exp.company}</p>
+                        <p className="mt-1 text-sm">{exp.period} · {exp.location}</p>
                     </div>
-                </div>
-            </SectionReveal>
-        </section>
+                    <ul className="list-outside list-disc space-y-2 pl-5">
+                        {exp.achievements.map((item) => (
+                            <li key={item}>{item}</li>
+                        ))}
+                    </ul>
+                </article>
+            ))}
+        </Section>
     );
 }

@@ -1,4 +1,4 @@
-import SectionReveal from "./SectionReveal";
+import Section from "./Section";
 
 type Project = {
     title: string;
@@ -206,56 +206,20 @@ const projects: Project[] = [
 
 export default function Projects() {
     return (
-        <section id="projects" className="py-40 px-6">
-            <SectionReveal>
-                <div className="max-w-6xl mx-auto">
-                    <h2 className="text-2xl font-medium mb-16 text-white">
-                        Projects
-                    </h2>
-
-                    <div className="grid md:grid-cols-2 gap-10">
-                        {projects.map((project, index) => (
-                            <div
-                                key={index}
-                                className="border border-slate-800 rounded-xl p-8
-                           hover:border-cyan-500/30 transition-all duration-300"
-                            >
-                                <h3 className="text-xl font-medium text-white mb-2">
-                                    {project.title}
-                                </h3>
-
-                                <p className="text-sm text-slate-500 mb-3">
-                                    {project.role} · {project.period}
-                                </p>
-
-                                <p className="text-slate-400 mb-4">
-                                    {project.description}
-                                </p>
-
-                                <p className="text-slate-300 text-sm mb-5">
-                                    <span className="text-slate-500">
-                                        Impact:
-                                    </span>{" "}
-                                    {project.impact}
-                                </p>
-
-                                <div className="flex flex-wrap gap-2">
-                                    {project.tech.map((tech, i) => (
-                                        <span
-                                            key={i}
-                                            className="text-xs px-3 py-1 border border-slate-700
-                                 text-slate-300 rounded-full"
-                                        >
-                                            {tech}
-                                        </span>
-                                    ))}
-                                </div>
-                            </div>
-                        ))}
+        <Section id="projects" title="Selected work">
+            {projects.map((project) => (
+                <article key={project.title} className="grid gap-4 border-t border-line py-7 md:grid-cols-[1fr_2fr]">
+                    <div>
+                        <h3 className="text-lg font-semibold text-white">{project.title}</h3>
+                        <p className="mt-1 text-sm">{project.role} · {project.period}</p>
                     </div>
-                </div>
-            </SectionReveal>
-        </section>
+                    <div>
+                        <p>{project.description}</p>
+                        <p className="mt-2 text-sm">{project.impact}</p>
+                        <p className="mt-3 text-sm text-accent">{project.tech.join(" · ")}</p>
+                    </div>
+                </article>
+            ))}
+        </Section>
     );
 }
-

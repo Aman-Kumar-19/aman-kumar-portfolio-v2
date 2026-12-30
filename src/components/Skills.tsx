@@ -1,5 +1,5 @@
 
-import SectionReveal from "./SectionReveal";
+import Section from "./Section";
 
 const skills: Record<string, string[]> = {
     "Embedded Systems & Firmware": [
@@ -67,41 +67,15 @@ const skills: Record<string, string[]> = {
 
 export default function Skills() {
     return (
-        <section id="skills" className="relative px-8 py-32">
-            <SectionReveal>
-                <div className="max-w-6xl mx-auto relative z-10">
-                    <h2 className="text-6xl font-light mb-16 text-white">
-                        Technical Expertise
-                    </h2>
-
-                    <div className="space-y-12">
-                        {Object.entries(skills).map(([category, items], idx) => (
-                            <div key={idx} className="space-y-6">
-                                <h3 className="text-xl text-white font-light">
-                                    {category}
-                                </h3>
-
-                                <div className="flex flex-wrap gap-3">
-                                    {items.map((skill, i) => (
-                                        <div
-                                            key={i}
-                                            className="px-5 py-3 bg-slate-900/50 hover:bg-slate-800/80 border border-slate-800 hover:border-cyan-500/30 rounded-sm transition-all duration-300 group"
-                                            style={{
-                                                animation: `fadeInUp 0.5s ease-out ${i * 0.05}s both`
-                                            }}
-                                        >
-                                            <span className="text-slate-300 group-hover:text-slate-100 transition-colors">
-                                                {skill}
-                                            </span>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        ))}
+        <Section id="skills" title="Skills">
+            <dl>
+                {Object.entries(skills).map(([category, items]) => (
+                    <div key={category} className="grid gap-2 border-t border-line py-5 md:grid-cols-[1fr_2fr]">
+                        <dt className="font-semibold text-white">{category}</dt>
+                        <dd>{items.join(" · ")}</dd>
                     </div>
-                </div>
-            </SectionReveal>
-        </section>
+                ))}
+            </dl>
+        </Section>
     );
 }
-

@@ -8,7 +8,15 @@ const config: Config = {
     theme: {
         extend: {
             colors: {
-                background: '#0a0a0a',
+                background: '#111214',
+                panel: '#191b1f',
+                line: '#2c2f35',
+                muted: '#b9bcc2',
+                accent: '#f5a524',
+            },
+            fontFamily: {
+                sans: ['Inter', 'system-ui', 'sans-serif'],
+                display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
             },
         },
     },
